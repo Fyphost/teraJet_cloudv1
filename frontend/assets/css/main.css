@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smooth touch scrolling on iOS for the library grid. */
+html, body {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* Hide native video controls glow on Chrome to keep our overlay clean. */
+video::-webkit-media-controls-overlay-play-button {
+  display: none;
+}

@@ -1,0 +1,38 @@
+# /etc/systemd/system/fyphost-worker.service
+#
+# Fyphost Asynq worker. Same hardening as the API, identical env layout.
+
+[Unit]
+Description=Fyphost Worker (Asynq)
+After=network-online.target postgresql.service redis-server.service
+Wants=network-online.target
+Requires=postgresql.service redis-server.service
+
+[Service]
+Type=simple
+User=fyphost
+Group=fyphost
+EnvironmentFile=/etc/fyphost/worker.env
+ExecStart=/usr/local/bin/fyphost-worker
+Restart=on-failure
+RestartSec=2
+
+LimitNOFILE=65536
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+
+ReadWritePaths=/var/lib/fyphost /var/log/fyphost
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,30 @@
+{
+  "name": "fyphost-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fyphost — Nuxt 3 + Vue 3 + TypeScript + Tailwind + Pinia + hls.js",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "@pinia/nuxt": "^0.5.5",
+    "hls.js": "^1.5.13",
+    "pinia": "^2.2.4",
+    "vue": "^3.5.10"
+  },
+  "devDependencies": {
+    "@nuxtjs/tailwindcss": "^6.12.1",
+    "@types/node": "^22.5.5",
+    "nuxt": "^3.13.2",
+    "typescript": "^5.5.4",
+    "vue-tsc": "^2.1.6"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

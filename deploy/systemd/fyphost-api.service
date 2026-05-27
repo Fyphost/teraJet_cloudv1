@@ -1,0 +1,47 @@
+# /etc/systemd/system/fyphost-api.service
+#
+# Fyphost API server (Fiber). Single binary at /usr/local/bin/fyphost-api.
+# Configuration via /etc/fyphost/api.env (mode 0640 root:fyphost).
+#
+# Install:
+#   sudo cp deploy/systemd/fyphost-api.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now fyphost-api
+
+[Unit]
+Description=Fyphost API
+After=network-online.target postgresql.service redis-server.service
+Wants=network-online.target
+Requires=postgresql.service redis-server.service
+
+[Service]
+Type=simple
+User=fyphost
+Group=fyphost
+EnvironmentFile=/etc/fyphost/api.env
+ExecStart=/usr/local/bin/fyphost-api
+Restart=on-failure
+RestartSec=2
+
+# Resource limits.
+LimitNOFILE=65536
+
+# Hardening.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+
+# Writable paths (storage root + logs).
+ReadWritePaths=/var/lib/fyphost /var/log/fyphost
+
+[Install]
+WantedBy=multi-user.target

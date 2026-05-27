@@ -1,0 +1,31 @@
+# --- Go ---
+/backend/bin/
+/backend/tmp/
+*.test
+*.out
+coverage.txt
+
+# --- Node / Nuxt ---
+node_modules/
+.nuxt/
+.output/
+.nitro/
+.cache/
+dist/
+
+# --- Env ---
+.env
+.env.*
+!.env.example
+
+# --- Local storage / data ---
+/data/
+/storage/
+/backend/storage/
+/backend/data/
+
+# --- Editors / OS ---
+.idea/
+.vscode/
+.DS_Store
+*.swp
