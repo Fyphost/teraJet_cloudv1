@@ -14,21 +14,46 @@ async function remove(id: string) {
 </script>
 
 <template>
-  <div class="space-y-6">
-    <header class="flex items-end justify-between gap-4">
+  <div class="space-y-8">
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
       <div>
-        <h1 class="text-2xl font-semibold tracking-tight">Library</h1>
-        <p class="text-sm text-neutral-400">{{ lib.total }} saved {{ lib.total === 1 ? 'item' : 'items' }}</p>
+        <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
+          My Library
+        </h1>
+        <p class="mt-1 text-sm text-slate-500">
+          {{ lib.total }} saved {{ lib.total === 1 ? 'item' : 'items' }} · streamed from your personal cloud
+        </p>
       </div>
+
+      <NuxtLink to="/" class="fy-btn-primary self-start sm:self-auto">
+        <svg viewBox="0 0 24 24" fill="none" class="size-4">
+          <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Add new media
+      </NuxtLink>
     </header>
 
-    <div v-if="!auth.isAuthenticated" class="rounded-xl border border-neutral-800 bg-neutral-900 p-6 text-center">
-      <p class="text-sm text-neutral-400 mb-3">Sign in to see your saved media.</p>
-      <NuxtLink to="/login" class="inline-block rounded-lg bg-brand-600 hover:bg-brand-500 px-4 py-2 text-sm font-medium">
-        Sign in
-      </NuxtLink>
+    <!-- Not signed in -->
+    <div
+      v-if="!auth.isAuthenticated"
+      class="fy-card p-8 sm:p-10 text-center"
+    >
+      <span class="grid size-12 mx-auto place-items-center rounded-2xl bg-blue-50 text-blue-600">
+        <svg viewBox="0 0 24 24" fill="none" class="size-6">
+          <path d="M16 11V7a4 4 0 1 0-8 0v4M5 11h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <h2 class="mt-4 text-lg font-semibold text-slate-900">
+        Sign in to see your library
+      </h2>
+      <p class="mt-1 text-sm text-slate-500">
+        Your saved media is private to your account.
+      </p>
+      <NuxtLink to="/login" class="fy-btn-primary mt-5">Sign in</NuxtLink>
     </div>
 
+    <!-- Items -->
     <MediaGrid v-else-if="lib.items.length">
       <div v-for="item in lib.items" :key="item.id" class="space-y-2">
         <MediaCard
@@ -38,7 +63,8 @@ async function remove(id: string) {
           :quality="item.quality"
         />
         <button
-          class="text-xs text-neutral-500 hover:text-red-400"
+          type="button"
+          class="text-xs font-medium text-slate-500 hover:text-rose-600 transition"
           @click="remove(item.id)"
         >
           Delete
@@ -46,19 +72,37 @@ async function remove(id: string) {
       </div>
     </MediaGrid>
 
+    <!-- Loading -->
     <MediaGrid v-else-if="lib.pending">
       <MediaSkeleton v-for="n in 8" :key="n" />
     </MediaGrid>
 
-    <p v-else class="text-sm text-neutral-400">Nothing saved yet. Paste a TeraBox URL on the dashboard to get started.</p>
+    <!-- Empty -->
+    <div v-else class="fy-card p-8 sm:p-10 text-center">
+      <span class="grid size-12 mx-auto place-items-center rounded-2xl bg-blue-50 text-blue-600">
+        <svg viewBox="0 0 24 24" fill="none" class="size-6">
+          <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <h2 class="mt-4 text-lg font-semibold text-slate-900">
+        Nothing saved yet
+      </h2>
+      <p class="mt-1 text-sm text-slate-500">
+        Paste a TeraBox URL on the dashboard, pick a quality, and it will land here.
+      </p>
+      <NuxtLink to="/" class="fy-btn-primary mt-5">Go to dashboard</NuxtLink>
+    </div>
 
-    <button
-      v-if="lib.items.length < lib.total"
-      class="mx-auto block rounded-lg border border-neutral-800 px-4 py-2 text-sm hover:bg-neutral-900"
-      :disabled="lib.pending"
-      @click="lib.loadMore"
-    >
-      {{ lib.pending ? 'Loading…' : 'Load more' }}
-    </button>
+    <!-- Pagination -->
+    <div v-if="lib.items.length < lib.total" class="flex justify-center">
+      <button
+        type="button"
+        class="fy-btn-secondary"
+        :disabled="lib.pending"
+        @click="lib.loadMore"
+      >
+        {{ lib.pending ? 'Loading…' : 'Load more' }}
+      </button>
+    </div>
   </div>
 </template>

@@ -17,31 +17,58 @@ async function onCode(code: string) {
 <template>
   <div>
     <template v-if="step === 'idle' || step === 'error'">
-      <h1 class="text-xl font-semibold mb-1 text-center">Welcome</h1>
-      <p class="text-sm text-neutral-400 mb-6 text-center">
-        Sign in with email — no password required.
+      <h1 class="text-2xl font-semibold tracking-tight text-slate-900 text-center">
+        Welcome back
+      </h1>
+      <p class="mt-1 text-sm text-slate-500 text-center">
+        Sign in with your email — no password required.
       </p>
-      <EmailForm :pending="false" @submit="onEmail" />
-      <p v-if="errorMessage" class="mt-3 text-sm text-red-400 text-center">{{ errorMessage }}</p>
+
+      <div class="mt-6">
+        <EmailForm :pending="false" @submit="onEmail" />
+      </div>
+
+      <p
+        v-if="errorMessage"
+        class="mt-4 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700 text-center"
+      >
+        {{ errorMessage }}
+      </p>
     </template>
 
     <template v-else>
-      <h1 class="text-xl font-semibold mb-1 text-center">Enter your code</h1>
-      <p class="text-sm text-neutral-400 mb-6 text-center">
-        We sent a code to <span class="text-neutral-200">{{ email }}</span>.
+      <h1 class="text-2xl font-semibold tracking-tight text-slate-900 text-center">
+        Enter your code
+      </h1>
+      <p class="mt-1 text-sm text-slate-500 text-center">
+        We sent a code to
+        <span class="font-medium text-slate-900">{{ email }}</span>.
       </p>
-      <OtpInput @complete="onCode" />
-      <p class="mt-4 text-center text-sm text-neutral-500">
-        <template v-if="resendIn > 0">Resend in {{ resendIn }}s</template>
+
+      <div class="mt-6">
+        <OtpInput @complete="onCode" />
+      </div>
+
+      <p class="mt-5 text-center text-sm text-slate-500">
+        <template v-if="resendIn > 0">
+          Resend in <span class="font-medium text-slate-700">{{ resendIn }}s</span>
+        </template>
         <button
           v-else
-          class="text-brand-400 hover:underline"
+          type="button"
+          class="font-medium text-blue-600 hover:text-blue-500"
           @click="onEmail(email)"
         >
           Resend code
         </button>
       </p>
-      <p v-if="errorMessage" class="mt-3 text-sm text-red-400 text-center">{{ errorMessage }}</p>
+
+      <p
+        v-if="errorMessage"
+        class="mt-4 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700 text-center"
+      >
+        {{ errorMessage }}
+      </p>
     </template>
   </div>
 </template>
