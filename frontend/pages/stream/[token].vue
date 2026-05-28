@@ -1,7 +1,5 @@
 <script setup lang="ts">
-// Upstream stream preview page. The token in the URL is the master HLS
-// stream token issued by /ingest. We pass it to <HlsPlayer> via the
-// rewriter URL, and offer a Save button that opens the QualityPickerModal.
+// Upstream stream preview page. Player + actions (Save / Download).
 
 const route = useRoute()
 const router = useRouter()
@@ -34,31 +32,47 @@ async function onSave(q: { quality: string }) {
 </script>
 
 <template>
-  <div class="space-y-4 max-w-4xl mx-auto">
-    <HlsPlayer :src="masterURL" :poster="ingest.current?.media?.thumbnail_url" autoplay />
+  <div class="space-y-5 max-w-4xl mx-auto">
+    <HlsPlayer
+      :src="masterURL"
+      :poster="ingest.current?.media?.thumbnail_url"
+      autoplay
+    />
 
-    <div class="flex items-start justify-between gap-3">
+    <div class="fy-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div class="min-w-0">
-        <h1 class="truncate text-base font-semibold">
+        <h1 class="text-base sm:text-lg font-semibold text-slate-900 truncate">
           {{ ingest.current?.media?.name || 'Streaming' }}
         </h1>
-        <p class="text-xs text-neutral-500">
+        <p class="mt-0.5 text-sm text-slate-500">
           {{ ingest.current?.media?.size_human || '—' }}
+          <span v-if="ingest.current?.media?.default_quality" class="mx-1">·</span>
+          <span v-if="ingest.current?.media?.default_quality">
+            up to {{ ingest.current.media.default_quality }}
+          </span>
         </p>
       </div>
+
       <div class="flex shrink-0 gap-2">
         <a
           v-if="ingest.current?.download_token"
           :href="downloadProxyURL(ingest.current.download_token)"
-          class="rounded-lg border border-neutral-800 hover:bg-neutral-900 px-3 py-2 text-sm"
+          class="fy-btn-secondary"
         >
+          <svg viewBox="0 0 24 24" fill="none" class="size-4">
+            <path d="M12 4v12m0 0 4-4m-4 4-4-4M4 20h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
           Download
         </a>
         <button
-          class="rounded-lg bg-brand-600 hover:bg-brand-500 px-4 py-2 text-sm font-medium"
+          type="button"
+          class="fy-btn-primary"
           :disabled="!ingest.current?.qualities?.length"
           @click="showPicker = true"
         >
+          <svg viewBox="0 0 24 24" fill="none" class="size-4">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
           Save
         </button>
       </div>

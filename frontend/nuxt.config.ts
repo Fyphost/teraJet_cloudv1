@@ -22,10 +22,10 @@ export default defineNuxtConfig({
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
         { name: 'description', content: 'Fyphost — clean cloud media streaming.' },
-        { name: 'theme-color', content: '#0a0a0a' }
+        { name: 'theme-color', content: '#ffffff' }
       ],
-      htmlAttrs: { lang: 'en', class: 'h-full bg-neutral-950' },
-      bodyAttrs: { class: 'h-full bg-neutral-950 text-neutral-100 antialiased' }
+      htmlAttrs: { lang: 'en', class: 'h-full bg-white' },
+      bodyAttrs: { class: 'h-full bg-slate-50 text-slate-900 antialiased' }
     }
   },
 

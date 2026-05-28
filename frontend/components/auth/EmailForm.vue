@@ -1,7 +1,8 @@
 <script setup lang="ts">
 const emit = defineEmits<{ (e: 'submit', email: string): void }>()
-const email = ref('')
 const props = defineProps<{ pending?: boolean }>()
+
+const email = ref('')
 
 function submit() {
   if (!email.value.trim()) return
@@ -10,21 +11,40 @@ function submit() {
 </script>
 
 <template>
-  <form class="flex flex-col gap-3" @submit.prevent="submit">
-    <label class="text-sm text-neutral-400">Email address</label>
-    <input
-      v-model="email"
-      type="email"
-      autocomplete="email"
-      required
-      class="bg-neutral-900 border border-neutral-800 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand-500"
-    >
+  <form class="flex flex-col gap-4" @submit.prevent="submit">
+    <div>
+      <label
+        for="auth-email"
+        class="mb-1.5 block text-sm font-medium text-slate-700"
+      >
+        Email address
+      </label>
+      <input
+        id="auth-email"
+        v-model="email"
+        type="email"
+        autocomplete="email"
+        required
+        placeholder="you@example.com"
+        class="fy-input"
+      >
+    </div>
+
     <button
       type="submit"
       :disabled="props.pending"
-      class="rounded-lg bg-brand-600 hover:bg-brand-500 disabled:opacity-60 px-4 py-2 text-sm font-medium"
+      class="fy-btn-primary !py-3 w-full justify-center text-base"
     >
-      {{ props.pending ? 'Sending…' : 'Send code' }}
+      <template v-if="props.pending">
+        <svg viewBox="0 0 24 24" fill="none" class="size-4 animate-spin">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" opacity=".3"/>
+          <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        Sending…
+      </template>
+      <template v-else>
+        Send code
+      </template>
     </button>
   </form>
 </template>

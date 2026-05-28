@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// 6-cell numeric input with iOS one-time-code autofill.
+// 6-cell numeric input with iOS one-time-code autofill. Light theme.
 const props = withDefaults(defineProps<{ length?: number }>(), { length: 6 })
 const emit = defineEmits<{ (e: 'complete', code: string): void }>()
 
@@ -17,22 +17,28 @@ onMounted(() => inputEl.value?.focus())
 
 <template>
   <div class="relative">
-    <!-- Hidden real input. Mobile keyboard, OTP autofill. -->
+    <!-- Hidden real input — captures keyboard + OS OTP autofill. -->
     <input
       ref="inputEl"
       :value="value"
       inputmode="numeric"
       autocomplete="one-time-code"
       :maxlength="length"
-      class="absolute inset-0 w-full h-full opacity-0 z-10"
+      class="absolute inset-0 w-full h-full opacity-0 z-10 cursor-pointer"
       @input="onInput"
     >
     <div class="grid grid-cols-6 gap-2 pointer-events-none select-none">
       <div
         v-for="i in length"
         :key="i"
-        class="aspect-[3/4] rounded-lg border border-neutral-800 bg-neutral-900 flex items-center justify-center text-xl font-semibold"
-        :class="i - 1 === value.length ? 'ring-2 ring-brand-500 border-transparent' : ''"
+        class="aspect-[3/4] rounded-xl bg-slate-50 border-2 transition
+               flex items-center justify-center
+               text-2xl font-semibold text-slate-900"
+        :class="i - 1 === value.length
+          ? 'border-blue-500 bg-white ring-4 ring-blue-100'
+          : value[i - 1]
+            ? 'border-slate-200 bg-white'
+            : 'border-slate-200'"
       >
         {{ value[i - 1] || '' }}
       </div>

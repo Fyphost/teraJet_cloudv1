@@ -1,6 +1,8 @@
 <script setup lang="ts">
-// HlsPlayer wraps the useHls composable. Pass an HLS or MP4 URL via `src`.
-// On iOS Safari we fall back to native HLS automatically.
+// HlsPlayer wraps useHls. The video itself stays on a black surface
+// (correct for content), but the outer frame uses the same rounded card
+// language as the rest of the redesigned app for visual continuity.
+
 const props = defineProps<{
   src: string
   poster?: string
@@ -22,10 +24,15 @@ onBeforeUnmount(destroy)
 </script>
 
 <template>
-  <div class="relative w-full overflow-hidden rounded-xl bg-black aspect-video">
+  <div
+    class="relative w-full overflow-hidden
+           rounded-2xl bg-slate-950
+           ring-1 ring-slate-200 shadow-lg shadow-slate-900/10
+           aspect-video"
+  >
     <video
       ref="video"
-      class="w-full h-full"
+      class="size-full"
       controls
       playsinline
       :poster="poster"
@@ -35,7 +42,7 @@ onBeforeUnmount(destroy)
       v-if="levels.length > 1"
       :levels="levels"
       :current="currentLevel"
-      class="absolute right-2 top-2"
+      class="absolute right-3 top-3"
       @select="setLevel"
     />
   </div>

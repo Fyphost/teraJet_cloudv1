@@ -2,13 +2,76 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Smooth touch scrolling on iOS for the library grid. */
+/* ---------------------------------------------------------------------- */
+/* Base                                                                    */
+/* ---------------------------------------------------------------------- */
+
 html, body {
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
 }
 
-/* Hide native video controls glow on Chrome to keep our overlay clean. */
+body {
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide native video chrome we replace with our own overlay. */
 video::-webkit-media-controls-overlay-play-button {
   display: none;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Reusable utilities — kept tiny on purpose; Tailwind covers the rest.   */
+/* ---------------------------------------------------------------------- */
+
+@layer components {
+  /* Glass surface used by the topbar and the mobile nav. */
+  .fy-glass {
+    @apply bg-white/80 backdrop-blur-lg backdrop-saturate-150 border-slate-200/70;
+  }
+
+  /* Card used everywhere a content block needs a defined surface. */
+  .fy-card {
+    @apply bg-white border border-slate-200 rounded-2xl shadow-sm;
+  }
+
+  /* Primary button */
+  .fy-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl
+           bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white
+           shadow-sm hover:bg-blue-500 active:bg-blue-700
+           focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-200
+           disabled:opacity-60 disabled:cursor-not-allowed
+           transition;
+  }
+
+  /* Secondary / ghost button */
+  .fy-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl
+           bg-white px-4 py-2.5 text-sm font-medium text-slate-700
+           border border-slate-200 shadow-sm hover:bg-slate-50
+           focus:outline-none focus-visible:ring-4 focus-visible:ring-slate-200
+           disabled:opacity-60 disabled:cursor-not-allowed
+           transition;
+  }
+
+  /* Standard text input */
+  .fy-input {
+    @apply w-full rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-900
+           placeholder:text-slate-400
+           border-2 border-transparent ring-4 ring-transparent
+           focus:bg-white focus:border-blue-500 focus:ring-blue-100
+           focus:outline-none transition;
+  }
+}
+
+/* Subtle, non-distracting page-load gradient on the hero. */
+.fy-hero-bg {
+  background:
+    radial-gradient(60rem 30rem at 80% -10%, rgba(59,130,246,0.10), transparent 60%),
+    radial-gradient(40rem 25rem at 0% 0%, rgba(34,211,238,0.10), transparent 55%),
+    linear-gradient(to bottom, #ffffff 0%, #f8fafc 100%);
 }
