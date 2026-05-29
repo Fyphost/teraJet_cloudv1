@@ -3,6 +3,7 @@
 package models
 
 import (
+	"encoding/json"
 	"time"
 
 	"github.com/google/uuid"
@@ -23,18 +24,21 @@ type User struct {
 
 // Media is one upstream item we've ingested. Deduped via SourceURLHash.
 type Media struct {
-	ID              uuid.UUID
-	Source          string // "terabox"
-	SourceURL       string
-	Name            string
-	SizeBytes       int64
-	ThumbnailURL    string // upstream thumbnail
-	Mime            string
-	DefaultQuality  string
-	ExtractedAt     time.Time
-	ExtractorMeta   []byte // raw json
-	CreatedAt       time.Time
-	UpdatedAt       time.Time
+	ID             uuid.UUID
+	Source         string // "terabox"
+	SourceURL      string
+	Name           string
+	SizeBytes      int64
+	ThumbnailURL   string // upstream thumbnail
+	Mime           string
+	DefaultQuality string
+	ExtractedAt    time.Time
+	// ExtractorMeta is the verbatim normalised extractor JSON, stored
+	// in PostgreSQL as JSONB. json.RawMessage is recognised by pgx as a
+	// JSON-typed value (not bytea).
+	ExtractorMeta json.RawMessage
+	CreatedAt     time.Time
+	UpdatedAt     time.Time
 }
 
 // MediaVariant is a specific quality variant of a Media.
@@ -60,20 +64,20 @@ const (
 
 // SavedMedia is a user's permanently saved variant.
 type SavedMedia struct {
-	ID            uuid.UUID
-	UserID        uuid.UUID
-	MediaID       uuid.UUID
-	VariantID     uuid.UUID
-	State         SaveState
-	StoragePath   string
-	Bytes         int64
-	SHA256        []byte
-	ErrorMessage  string
-	ProgressPct   int16
-	EnqueuedAt    time.Time
-	StartedAt     *time.Time
-	CompletedAt   *time.Time
-	LastPlayedAt  *time.Time
+	ID           uuid.UUID
+	UserID       uuid.UUID
+	MediaID      uuid.UUID
+	VariantID    uuid.UUID
+	State        SaveState
+	StoragePath  string
+	Bytes        int64
+	SHA256       []byte
+	ErrorMessage string
+	ProgressPct  int16
+	EnqueuedAt   time.Time
+	StartedAt    *time.Time
+	CompletedAt  *time.Time
+	LastPlayedAt *time.Time
 }
 
 // Thumbnail is a locally stored thumbnail for a media.

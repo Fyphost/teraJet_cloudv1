@@ -15,11 +15,13 @@ each phase is independently shippable.
 
 Goal: paste URL, see player.
 
-- [ ] `POST /ingest` calls the existing extractor worker.
-- [ ] Persist `media` + `media_variants`.
-- [ ] Issue stream tokens.
-- [ ] HLS proxy: master + segment endpoints.
-- [ ] Frontend: dashboard URL input + stream page with `<HlsPlayer>`.
+- [x] `POST /ingest` calls the existing extractor worker.
+- [x] Persist `media` + `media_variants`.
+- [x] Issue stream tokens.
+- [x] HLS proxy: master + segment endpoints.
+- [x] `GET /ingest/download/:token` upstream MP4 relay (attachment).
+- [ ] Frontend: dashboard URL input + stream page already wired structurally;
+      they begin functioning end-to-end as soon as Phase 1 ships.
 
 Cut here for a usable demo, no auth, no save.
 
